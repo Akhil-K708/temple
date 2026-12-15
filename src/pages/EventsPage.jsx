@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import {
   Calendar,
   Clock,
@@ -12,7 +11,6 @@ import {
   IndianRupee,
   Scissors,
 } from "lucide-react";
-import { useAuth } from "../context/AuthContext";
 import TearTicket from "../components/TearTicket";
 
 const EVENTS_DATA = [
@@ -67,9 +65,6 @@ const EVENTS_DATA = [
 ];
 
 export default function EventsPage() {
-  const { user } = useAuth();
-  const navigate = useNavigate();
-
   const [bookingEvent, setBookingEvent] = useState(null);
   const [tornTicketId, setTornTicketId] = useState(null);
   const [passes, setPasses] = useState(1);
@@ -80,21 +75,11 @@ export default function EventsPage() {
   const [errorMsg, setErrorMsg] = useState("");
 
   const handleOpenEventBooking = (ev) => {
-    if (!user) {
-      navigate("/login", {
-        state: {
-          from: "/events",
-          message: `Please login to book or sponsor "${ev.title}".`,
-        },
-      });
-      return;
-    }
-
     setTornTicketId(ev.id);
     setBookingEvent(ev);
     setPasses(1);
-    setDevoteeName(user.name || "");
-    setPhone(user.phone || "");
+    setDevoteeName("");
+    setPhone("");
     setGotram("");
     setBookingSuccess("");
     setErrorMsg("");
@@ -330,6 +315,7 @@ export default function EventsPage() {
                           type="text"
                           value={devoteeName}
                           onChange={(e) => setDevoteeName(e.target.value)}
+                          placeholder="Full name"
                           className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#FAF6F0] border border-[#E8D5B5] focus:border-[#C84B11] focus:bg-white focus:outline-none text-sm"
                         />
                       </div>
@@ -345,6 +331,7 @@ export default function EventsPage() {
                           type="tel"
                           value={phone}
                           onChange={(e) => setPhone(e.target.value)}
+                          placeholder="+91 98765 43210"
                           className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#FAF6F0] border border-[#E8D5B5] focus:border-[#C84B11] focus:bg-white focus:outline-none text-sm"
                         />
                       </div>

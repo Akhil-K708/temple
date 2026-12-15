@@ -6,24 +6,9 @@ import {
   Sparkles,
   HeartHandshake,
 } from "lucide-react";
-import { useAuth } from "../context/AuthContext";
 
 export default function Hero() {
-  const { user } = useAuth();
   const navigate = useNavigate();
-
-  const handleDonateClick = () => {
-    if (user) {
-      navigate("/donate");
-    } else {
-      navigate("/login", {
-        state: {
-          from: "/donate",
-          message: "Please login to your devotee account to donate to E-Hundi.",
-        },
-      });
-    }
-  };
 
   return (
     <section
@@ -71,7 +56,7 @@ export default function Hero() {
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-1">
               <button
                 type="button"
-                onClick={handleDonateClick}
+                onClick={() => navigate("/donate")}
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-[#C84B11] hover:bg-[#E05A1E] text-white text-sm sm:text-base font-semibold border border-[#D4AF37]/70 shadow-lg shadow-[#C84B11]/30 transition-all hover:-translate-y-0.5 cursor-pointer"
               >
                 <HeartHandshake className="w-4 h-4" />

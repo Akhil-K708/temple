@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import {
   Flame,
   Sparkles,
@@ -12,7 +11,6 @@ import {
   BookOpen,
   Scissors,
 } from "lucide-react";
-import { useAuth } from "../context/AuthContext";
 import TearTicket from "../components/TearTicket";
 
 const SEVAS_LIST = [
@@ -63,9 +61,6 @@ const SEVAS_LIST = [
 ];
 
 export default function SevasPage() {
-  const { user } = useAuth();
-  const navigate = useNavigate();
-
   const [selectedSeva, setSelectedSeva] = useState(null);
   const [tornTicketId, setTornTicketId] = useState(null);
   const [devoteeName, setDevoteeName] = useState("");
@@ -77,22 +72,12 @@ export default function SevasPage() {
   const [formError, setFormError] = useState("");
 
   const openBooking = (seva) => {
-    if (!user) {
-      navigate("/login", {
-        state: {
-          from: "/sevas",
-          message: `Please login to register for "${seva.title}".`,
-        },
-      });
-      return;
-    }
-
     setTornTicketId(seva.id);
     setSelectedSeva(seva);
     setSubmittedRef("");
     setFormError("");
-    setDevoteeName(user.name || "");
-    setPhone(user.phone || "");
+    setDevoteeName("");
+    setPhone("");
     setGotram("");
     setNakshatram("");
     setSevaDate("");

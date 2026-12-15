@@ -7,27 +7,16 @@ import {
   ReceiptText,
   Flame,
 } from "lucide-react";
-import { useAuth } from "../context/AuthContext";
 import Hero from "../components/Hero";
 import ServicesStack from "../components/ServicesStack";
 import SevasSection from "../components/EventsSection";
 import GallerySection from "../components/GallerySection";
 
 export default function Home() {
-  const { user } = useAuth();
   const navigate = useNavigate();
 
   const handleDonateClick = () => {
-    if (user) {
-      navigate("/donate");
-    } else {
-      navigate("/login", {
-        state: {
-          from: "/donate",
-          message: "Please login to your devotee account to donate to E-Hundi.",
-        },
-      });
-    }
+    navigate("/donate");
   };
 
   return (
@@ -167,7 +156,7 @@ export default function Home() {
                   </span>
                   <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-[#E8D5B5] text-xs sm:text-sm font-medium text-[#24140E]">
                     <ReceiptText className="w-4 h-4 text-[#C84B11]" />
-                    Instant Digital Receipt in Profile
+                    Instant Digital Receipt
                   </span>
                   <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-[#E8D5B5] text-xs sm:text-sm font-medium text-[#24140E]">
                     <ShieldCheck className="w-4 h-4 text-[#C84B11]" />
@@ -188,10 +177,8 @@ export default function Home() {
                       Offer Your Kanuka
                     </p>
                     <p className="text-xs text-[#6B5B53] mt-1">
-                      Offerings start from ₹116.{" "}
-                      {user
-                        ? "Ready to proceed to E-Hundi."
-                        : "Devotee login required to donate & save receipts."}
+                      Offerings start from ₹116. Receive an instant digital
+                      receipt upon completion.
                     </p>
                   </div>
 

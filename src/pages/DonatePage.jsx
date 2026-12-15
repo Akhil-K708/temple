@@ -5,7 +5,6 @@ import {
   Sparkles,
   CheckCircle2,
   ShieldCheck,
-  ReceiptText,
   Smartphone,
   CreditCard,
   Building2,
@@ -13,8 +12,8 @@ import {
   User,
   Phone,
   BookOpen,
+  Home,
 } from "lucide-react";
-import { useAuth } from "../context/AuthContext";
 
 const CATEGORIES = [
   {
@@ -93,16 +92,14 @@ export function saveDonationRecord(record) {
 }
 
 export default function DonatePage() {
-  const { user } = useAuth();
-
   const [selectedCategory, setSelectedCategory] = useState(
     CATEGORIES[0].title
   );
   const [amount, setAmount] = useState(501);
   const [customAmount, setCustomAmount] = useState("");
   const [paymentMode, setPaymentMode] = useState("UPI");
-  const [devoteeName, setDevoteeName] = useState(user?.name || "");
-  const [phone, setPhone] = useState(user?.phone || "");
+  const [devoteeName, setDevoteeName] = useState("");
+  const [phone, setPhone] = useState("");
   const [gotram, setGotram] = useState("");
   const [nakshatram, setNakshatram] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
@@ -133,7 +130,9 @@ export default function DonatePage() {
     }
 
     if (finalAmount < 1) {
-      setErrorMsg("Please select or enter a valid donation amount (minimum ₹1).");
+      setErrorMsg(
+        "Please select or enter a valid donation amount (minimum ₹1)."
+      );
       return;
     }
 
@@ -166,6 +165,8 @@ export default function DonatePage() {
     setReceipt(null);
     setCustomAmount("");
     setAmount(501);
+    setDevoteeName("");
+    setPhone("");
     setGotram("");
     setNakshatram("");
   };
@@ -206,7 +207,8 @@ export default function DonatePage() {
                 E-Hundi Donation Receipt
               </h2>
               <p className="text-xs sm:text-sm text-[#6B5B53]">
-                Your offering has been saved to your Devotee Profile history.
+                Thank you for your sacred offering to Sri Veeranjaneya Swamy
+                Devasthanam.
               </p>
             </div>
 
@@ -257,11 +259,11 @@ export default function DonatePage() {
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
               <Link
-                to="/profile"
+                to="/"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#4A1212] hover:bg-[#2E0A0A] text-white text-sm font-semibold border border-[#D4AF37]/60 transition-colors"
               >
-                <ReceiptText className="w-4 h-4 text-[#E5B84B]" />
-                View in Profile History
+                <Home className="w-4 h-4 text-[#E5B84B]" />
+                Back to Home
               </Link>
               <button
                 type="button"
@@ -455,7 +457,7 @@ export default function DonatePage() {
                       Gotram
                     </label>
                     <div className="relative">
-                      <BookOpen className="w-4 h-4 text-[#C84B11] absolute left-3 top-1/2 -translate-y-1/2" />
+                      <BookOpen className="w-4 h-4 text-[#C84B11] absolute left-3.5 top-1/2 -translate-y-1/2" />
                       <input
                         type="text"
                         value={gotram}
@@ -517,9 +519,7 @@ export default function DonatePage() {
 
               <div className="flex items-center justify-center gap-2 text-[11px] text-[#6B5B53]">
                 <ShieldCheck className="w-4 h-4 text-[#C84B11] shrink-0" />
-                <span>
-                  Instant receipt saved automatically to your Devotee Profile
-                </span>
+                <span>100% Secure E-Hundi • Instant Digital Receipt</span>
               </div>
             </div>
           </form>
