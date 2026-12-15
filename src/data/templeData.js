@@ -1,0 +1,58 @@
+export const GALLERY_ITEMS = [
+  {
+    src: "https://i.pinimg.com/236x/69/d9/9c/69d99c9d0665af62cb12376c2933e2e0.jpg",
+    alt: "Sri Veeranjaneya Swamy Temple Gopuram",
+    title: "Raja Gopuram",
+    subtitle: "Temple Architecture",
+    category: "Temple",
+  },
+  {
+    src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRu8AKQ4zUGbDuAg18HeZ60WEcG6YFVvB6QV2kuENRDogYHnVpnmNCxEwl&s=10",
+    alt: "Evening Maha Harathi with sacred lamps",
+    title: "Maha Harathi",
+    subtitle: "Evening Rituals",
+    category: "Rituals",
+  },
+  {
+    src: "https://thumbs.dreamstime.com/b/hanuman-idol-evening-aarti-glowing-light-trails-long-exposure-style-image-diya-motion-cinematic-devotional-400782520.jpg",
+    alt: "Golden shrine illumination at dusk",
+    title: "Swarna Deepotsavam",
+    subtitle: "Evening Darshan",
+    category: "Festivals",
+  },
+  {
+    src: "https://nyganeshtemple.org/wp-content/uploads/2019/11/Sri_Hanuman.jpg",
+    alt: "Sacred festival lamps and decorations",
+    title: "Hanuman Jayanti",
+    subtitle: "Maha Utsavam",
+    category: "Festivals",
+  },
+  {
+    src: "https://media.istockphoto.com/id/514839192/photo/monkey-temple-at-sunrise-in-hampi.jpg?s=612x612&w=0&k=20&c=sVmrQaQqJvj5MTTjEHz1aYG8dGdyBZBwNwzsRDpDtXU=",
+    alt: "Sacred temple sanctum courtyard",
+    title: "Sacred Prakaram",
+    subtitle: "Kshetram View",
+    category: "Temple",
+  },
+  {
+    src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRA7AIDZCrscFkCV06dNIiYMw50q3MhsmiWee3InKDodO-OSDrb4R_Vr2k&s=10",
+    alt: "Morning sunlight on temple heritage structure",
+    title: "Suprabhatam",
+    subtitle: "Morning Darshan",
+    category: "Temple",
+  },
+  {
+    src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ2SQpWDZUr0er5I9e2AtzxNYSpJQR1wSZT53Kbu4_CVo1qjG-GivwpHarz&s=10",
+    alt: "Devotional prayer offerings and bells",
+    title: "Nitya Archana",
+    subtitle: "Daily Pooja",
+    category: "Rituals",
+  },
+  {
+    src: "https://news.tirumala.org/wp-content/uploads/2026/10/POURNAMI-GARUDA-SEVA-IN-SRI-GT1-720x480.jpg",
+    alt: "Devotees gathering during festival celebrations",
+    title: "Pournami Utsavam",
+    subtitle: "Special Seva",
+    category: "Festivals",
+  },
+];
